@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Harvest Defenders - Developed by MICHAEL DELICA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- DEVELOPER LOADING SCREEN -->
+    <div id="loadingScreen" class="screen active loading-screen">
+        <div class="pixel-clouds"></div>
+        <div class="loading-content">
+            <h1 class="logo-title loading-logo"><span class="green">HARVEST</span> <span class="red">DEFENDERS</span></h1>
+            <div class="pixel-loading-bar"><div id="loadingBar" class="pixel-loading-fill"></div></div>
+            <p class="loading-text">Loading Pixel Farm...</p>
+            <p class="dev-credit large">Developed by: MICHAEL DELICA</p>
+            <p class="dev-sub">2D Pixel Farming Survival • Top-Down • No Jump</p>
+        </div>
+    </div>
+
+    <!-- AUTH SCREEN - SECURE LOGIN / REGISTRATION WITH DEVICE SELECTION -->
+    <div id="authScreen" class="screen">
+        <div class="pixel-clouds"></div>
+        <div class="pixel-grid-bg"></div>
+        <div class="auth-content">
+            <div class="logo-wrap pixel-border">
+                <h1 class="logo-title"><span class="green">HARVEST</span> <span class="red">DEFENDERS</span></h1>
+                <p class="subtitle">SECURE FARM ACCOUNT • PIXEL DEFENSE</p>
+                <p class="dev-credit small">Developed by: MICHAEL DELICA</p>
+            </div>
+
+            <div class="auth-card pixel-border">
+                <div class="auth-tabs">
+                    <button id="loginTab" class="auth-tab-btn active">🔐 LOGIN</button>
+                    <button id="registerTab" class="auth-tab-btn">📝 REGISTER</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <div id="loginForm" class="auth-form active">
+                    <h3 class="auth-title">Welcome Back, Farmer!</h3>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="loginUsername" placeholder="Enter username" maxlength="16" autocomplete="username">
+                    </div>
+                    <div class="form-group password-group">
+                        <label>Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" placeholder="Enter password" maxlength="64" autocomplete="current-password">
+                            <button type="button" class="show-pass-btn" data-target="loginPassword">👁️</button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label"><input type="checkbox" id="rememberMe"> Remember Me (Stay logged in)</label>
+                    </div>
+                    <div id="loginError" class="auth-error hidden"></div>
+                    <button id="loginBtn" class="pixel-btn primary large full">🔓 LOGIN & FARM</button>
+                    <p class="auth-switch">No account? <span id="toRegisterLink">Create one here!</span></p>
+                    <div class="security-note pixel-border tiny">
+                        🔒 Passwords hashed with SHA-256 + Salt. Progress saved per account.
+                    </div>
+                </div>
+
+                <!-- REGISTRATION FORM WITH DEVICE SELECTION -->
+                <div id="registerForm" class="auth-form hidden">
+                    <h3 class="auth-title">Create Your Farm Account</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Display Name *</label>
+                            <input type="text" id="regDisplayName" placeholder="e.g. SunnyFarmer" maxlength="20">
+                            <small class="field-hint">2-20 chars, shown on HUD & Leaderboard</small>
+                            <div id="regDisplayNameError" class="field-error hidden"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Username * (Unique)</label>
+                            <input type="text" id="regUsername" placeholder="e.g. sunny_123" maxlength="16" autocomplete="username">
+                            <small class="field-hint">3-16 chars, letters, numbers, _ only</small>
+                            <div id="regUsernameError" class="field-error hidden"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group password-group">
+                            <label>Password *</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="regPassword" placeholder="Min 8 chars" maxlength="64" autocomplete="new-password">
+                                <button type="button" class="show-pass-btn" data-target="regPassword">👁️</button>
+                            </div>
+                            <div class="password-strength">
+                                <div id="strengthBar" class="strength-bar"><div id="strengthFill" class="strength-fill"></div></div>
+                                <small id="strengthText">Must be strong: uppercase, lowercase, number, special char recommended</small>
+                            </div>
+                            <ul class="password-rules">
+                                <li id="ruleLength">❌ At least 8 characters</li>
+                                <li id="ruleUpper">❌ One uppercase letter (A-Z)</li>
+                                <li id="ruleLower">❌ One lowercase letter (a-z)</li>
+                                <li id="ruleNumber">❌ One number (0-9)</li>
+                                <li id="ruleSpecial">⚪ One special character (!@#$% etc.) - Recommended</li>
+                            </ul>
+                        </div>
+                        <div class="form-group password-group">
+                            <label>Confirm Password *</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="regConfirmPassword" placeholder="Repeat password" maxlength="64" autocomplete="new-password">
+                                <button type="button" class="show-pass-btn" data-target="regConfirmPassword">👁️</button>
+                            </div>
+                            <div id="regConfirmError" class="field-error hidden"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Age *</label>
+                            <input type="number" id="regAge" placeholder="e.g. 18" min="5" max="120">
+                            <small class="field-hint">5-120 years</small>
+                            <div id="regAgeError" class="field-error hidden"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <select id="regGender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="nonbinary">Non-binary</option>
+                                <option value="other">Other</option>
+                                <option value="prefer_not">Prefer not to say</option>
+                            </select>
+                            <div id="regGenderError" class="field-error hidden"></div>
+                        </div>
+                    </div>
+
+                    <!-- DEVICE SELECTION - NEW REQUIREMENT -->
+                    <div class="form-group device-selection pixel-border tiny">
+                        <label>🎮 Preferred Platform *</label>
+                        <div class="device-options">
+                            <label class="device-option"><input type="radio" name="regDevice" value="pc" checked><span class="device-card"><span>💻</span><b>PC</b><small>Keyboard + Mouse</small></span></label>
+                            <label class="device-option"><input type="radio" name="regDevice" value="mobile"><span class="device-card"><span>📱</span><b>Mobile</b><small>Joystick + Touch</small></span></label>
+                        </div>
+                        <small class="field-hint">Controls & UI will adapt. You can change this later in Settings.</small>
+                    </div>
+
+                    <div id="registerError" class="auth-error hidden"></div>
+                    <div id="registerSuccess" class="auth-success hidden"></div>
+
+                    <button id="registerBtn" class="pixel-btn primary large full">🌱 CREATE ACCOUNT</button>
+                    <p class="auth-switch">Already have an account? <span id="toLoginLink">Login here!</span></p>
+                    <div class="security-note pixel-border tiny">
+                        🔐 Secure: SHA-256 + Salt. No plain text. Device preference saved per account.
+                    </div>
+                </div>
+            </div>
+            <p class="dev-credit center">Developed by: MICHAEL DELICA © 2026</p>
+        </div>
+    </div>
+
+    <!-- MAIN MENU - WITH DEV CREDIT -->
+    <div id="startScreen" class="screen">
+        <div class="pixel-clouds"></div>
+        <div class="pixel-grid-bg"></div>
+        <div class="start-content">
+            <div class="logo-wrap pixel-border">
+                <h1 class="logo-title"><span class="green">HARVEST</span> <span class="red">DEFENDERS</span></h1>
+                <p class="subtitle">PIXEL FARM • BUILD DEFENSES • SURVIVE JUNK FOOD</p>
+                <p class="dev-credit small">Developed by: MICHAEL DELICA</p>
+            </div>
+
+            <div class="start-card pixel-border">
+                <div class="user-banner pixel-border tiny">
+                    <div>👋 Logged in as: <strong id="loggedUserDisplay">FARMER</strong> (<span id="loggedUsername">user</span>) • <span id="loggedDevice">💻 PC</span></div>
+                    <div>Age: <span id="loggedAge">--</span> • Gender: <span id="loggedGender">--</span></div>
+                    <button id="logoutBtn" class="pixel-btn tiny secondary">🚪 LOGOUT</button>
+                </div>
+
+                <div class="main-menu-buttons">
+                    <button id="continueBtn" class="pixel-btn primary large hidden">▶ CONTINUE GAME</button>
+                    <button id="startGameBtn" class="pixel-btn primary large">🌱 NEW GAME</button>
+                    <button id="forceStartBtn" class="pixel-btn secondary large" onclick="if(window.game){window.game.currentUser={username:'player_'+Date.now(),displayName:'FARMER',age:20,gender:'other',preferredDevice:'pc'}; window.game.initNewGame('FARMER',false);}else{alert('Game not loaded yet');}">⚡ FORCE ENTER GAME (If New Game fails)</button>
+                    <button id="viewLeaderboardBtn" class="pixel-btn secondary">🏆 LEADERBOARD</button>
+                    <button id="settingsBtn" class="pixel-btn secondary">⚙️ SETTINGS</button>
+                    <button id="creditsBtn" class="pixel-btn secondary">⭐ CREDITS</button>
+                    <div id="saveInfo" class="save-info hidden">Save found! Wave <span id="saveWave">1</span> • $ <span id="saveMoney">0</span></div>
+                </div>
+
+                <div class="start-stats">
+                    <div class="mini-stat"><span>🌱</span> 6 Crops</div>
+                    <div class="mini-stat"><span>🍔</span> 8 Enemies</div>
+                    <div class="mini-stat"><span>👑</span> Bosses</div>
+                    <div class="mini-stat"><span>🧱</span> Walls HP</div>
+                    <div class="mini-stat"><span>🪓</span> Shovel</div>
+                </div>
+
+                <div class="controls-box pixel-border small">
+                    <h4>🎮 CONTROLS - TOP-DOWN - NO JUMP - STRICT TOOLS</h4>
+                    <p><b>PC:</b> 1-7 Hotbar (ONLY one tool active! Click or keys 1-7) | WASD Move | Mouse Aim | E Interact | R Reload | SHIFT Dash | I/Tab Bag | ESC Pause</p>
+                    <p><b>Tools:</b> 1 Sword=Only Attack | 2 Gun=Only Shoot | 3 Water=Only Water | 4 Seeds=Only Plant that crop | 5 Shovel=Only Remove crops | 6 Walls=Only Place | 7 Removal=Only Remove Walls</p>
+                    <p><b>Mobile:</b> Joystick + Buttons | Each tool does ONE action only, no overlap!</p>
+                    <p>🔒 Progress saved per account. Farm upgrade 9→35 with crop transfer. Walls in Slot 6.</p>
+                </div>
+            </div>
+            <p class="dev-credit center">Developed by: MICHAEL DELICA • Davao, Philippines • 2026</p>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="gameScreen" class="screen">
+        <div id="hud" class="pixel-border bottom-only">
+            <div class="hud-left">
+                <div class="hud-player pixel-border tiny">
+                    <span id="hudPlayerName">FARMER</span>
+                    <span id="hudFarmLevel" class="yellow">FARM LVL 1</span>
+                    <span id="hudLoggedUser" style="font-size:11px; opacity:0.7;">@user</span>
+                </div>
+                <div class="bars">
+                    <div class="bar-group pixel-border tiny"><span class="bar-label">❤️ HP</span><div class="bar-track"><div id="healthBar" class="bar-fill health"></div></div><span id="healthText" class="bar-value">100/100</span></div>
+                    <div class="bar-group pixel-border tiny"><span class="bar-label">🍗 HUNGER</span><div class="bar-track"><div id="hungerBar" class="bar-fill hunger"></div></div><span id="hungerText" class="bar-value">100</span></div>
+                    <div class="bar-group pixel-border tiny"><span class="bar-label">⚡ STAMINA</span><div class="bar-track"><div id="staminaBar" class="bar-fill stamina"></div></div><span id="staminaText" class="bar-value">100</span></div>
+                    <div class="bar-group pixel-border tiny"><span class="bar-label">✨ XP</span><div class="bar-track"><div id="xpBar" class="bar-fill xp"></div></div><span id="xpText" class="bar-value">0/100</span></div>
+                </div>
+            </div>
+            <div class="hud-center">
+                <div class="wave-display pixel-border">
+                    <div class="wave-top"><span>WAVE</span><strong id="waveNumber">1</strong></div>
+                    <div id="enemiesLeft">Enemies: 0</div>
+                    <button id="startWaveBtn" class="pixel-btn primary small pulse">▶ START WAVE</button>
+                </div>
+                <div id="bossHealthContainer" class="boss-bar pixel-border hidden">
+                    <span id="bossName">KING BURGER BOSS</span>
+                    <div class="bar-track large"><div id="bossHealthBar" class="bar-fill boss"></div></div>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div class="resource-box pixel-border tiny"><div>💰 <span id="moneyText">50</span></div><div>🌾 <span id="harvestText">0</span> crops</div><div>📅 Day <span id="dayText">1</span></div><div id="countdownReductionDisplay" class="hidden">⏱️ <span id="countdownText">-0%</span> CD</div></div>
+                <div class="weapon-box pixel-border tiny"><div id="weaponName" class="pixel-weapon">🗡️ SWORD</div><div id="ammoText">∞</div><div id="reloadBarContainer" class="hidden"><div id="reloadBar" class="bar-fill reload"></div></div></div>
+                <button id="pauseBtn" class="pixel-btn tiny">⏸️</button>
+            </div>
+        </div>
+
+        <div id="canvasWrapper">
+            <canvas id="gameCanvas"></canvas>
+            <canvas id="particleCanvas"></canvas>
+            <div id="dayNightOverlay"></div>
+            <div id="buildIndicator" class="hidden pixel-border">🔨 BUILD MODE - Click to place wall • Drag walls to move anywhere in farm • Walls snap to grid • Right-click or [X] to pick up • Invalid tiles blocked • [B] Exit</div>
+            <div id="interactPrompt" class="hidden pixel-border">Press [E] to <span id="interactAction">Open Gate</span></div>
+            <div id="waveAnnounce" class="hidden">WAVE <span id="waveAnnounceNum">1</span></div>
+            <div id="shovelConfirm" class="hidden pixel-border">🪓 <span>Are you sure you want to replace this crop?</span><div class="confirm-btns"><button id="confirmShovelYes" class="pixel-btn tiny primary">YES</button><button id="confirmShovelNo" class="pixel-btn tiny secondary">NO</button></div></div>
+        </div>
+
+        <!-- TOOLBAR 7 SLOTS - FIXED + DEDICATED WALL SLOTS -->
+        <div id="toolbar" class="pixel-border top-only">
+            <div class="tool-slots">
+                <div class="slot" data-slot="0" data-key="1"><span>1</span><canvas class="slot-canvas" data-icon="sword" width="40" height="32"></canvas><div class="slot-name">SWORD</div></div>
+                <div class="slot" data-slot="1" data-key="2"><span>2</span><canvas class="slot-canvas" data-icon="gun" width="40" height="32"></canvas><div class="slot-name">GUN</div></div>
+                <div class="slot" data-slot="2" data-key="3"><span>3</span><canvas class="slot-canvas" data-icon="water" width="40" height="32"></canvas><div class="slot-name">WATER</div></div>
+                <div class="slot" data-slot="3" data-key="4"><span>4</span><canvas class="slot-canvas" data-icon="seed" width="40" height="32"></canvas><div class="slot-name" id="selectedSeedName">POTATO</div></div>
+                <div class="slot" data-slot="4" data-key="5"><span>5</span><canvas class="slot-canvas" data-icon="shovel" width="40" height="32"></canvas><div class="slot-name">SHOVEL</div></div>
+                <div class="slot" data-slot="5" data-key="6"><span>6</span><canvas class="slot-canvas" data-icon="wallWood" width="40" height="32"></canvas><div class="slot-name" id="wallSlotName">WALLS</div><div class="slot-count" id="wallSlotCount">0</div></div>
+                <div class="slot" data-slot="6" data-key="7"><span>7</span><canvas class="slot-canvas" data-icon="wallRemove" width="40" height="32"></canvas><div class="slot-name">REMOVE</div></div>
+            </div>
+            <div class="toolbar-actions">
+                <button id="inventoryBtn" class="pixel-btn small">[I] BAG</button>
+                <button id="buildBtn" class="pixel-btn small">[B] BUILD</button>
+                <button id="storeBtn" class="pixel-btn small">[P] SHOP</button>
+                <button id="upgradeBtn" class="pixel-btn small">[U] UPGRADE</button>
+            </div>
+        </div>
+
+        <div id="minimapContainer" class="pixel-border">
+            <canvas id="minimap" width="160" height="120"></canvas>
+            <div class="minimap-label">MAP • <span id="minimapDevice">PC</span></div>
+        </div>
+
+        <div id="mobileControls">
+            <div id="joystickZone"><div id="joystickBase"><div id="joystickStick"></div></div><div class="joystick-label">MOVE</div></div>
+            <div id="mobileActionButtons">
+                <div class="mobile-btn-row"><button class="m-btn action-dash" data-action="dash">💨<span>DASH</span></button><button class="m-btn action-interact" data-action="interact">🤝<span>E</span></button><button class="m-btn action-shovel" data-action="shovel">🪓<span>SHOVEL</span></button><button class="m-btn action-wall" data-action="wall">🧱<span>WALL</span></button></div>
+                <div class="mobile-btn-row"><button class="m-btn action-attack" data-action="attack">🗡️<span>ATK</span></button><button class="m-btn action-shoot" data-action="shoot">🔫<span>SHOOT</span></button><button class="m-btn action-reload" data-action="reload">🔁<span>R</span></button><button class="m-btn action-wall-remove" data-action="wallRemove">❌<span>REMOVE</span></button></div>
+                <div class="mobile-btn-row"><button class="m-btn action-inv" data-action="inventory">🎒<span>BAG</span></button><button class="m-btn action-ability" data-action="ability">🃏<span>CARD</span></button><button class="m-btn action-build" data-action="build">🧱<span>BUILD</span></button><button class="m-btn action-water" data-action="water">💧<span>WATER</span></button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="inventoryModal" class="modal hidden">
+        <div class="modal-content pixel-border large">
+            <div class="modal-header"><h2>🎒 INVENTORY - <span id="invPlayerName">FARMER</span></h2><button class="closeModal pixel-btn tiny">✖</button></div>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="crops">🥕 CROPS</button>
+                <button class="tab-btn" data-tab="seeds">🌱 SEEDS</button>
+                <button class="tab-btn" data-tab="tools">🔧 TOOLS</button>
+                <button class="tab-btn" data-tab="weapons">⚔️ WEAPONS</button>
+                <button class="tab-btn" data-tab="materials">🧱 MATERIALS</button>
+                <button class="tab-btn" data-tab="abilities">🃏 CARDS</button>
+            </div>
+            <div id="inventoryGrid" class="inventory-grid"></div>
+            <div class="inv-footer pixel-border tiny"><div>Storage: <span id="storageText">0/50</span></div><div>Farm Level: <span id="invFarmLevel">1</span> | Selected: <span id="invSelected">Slot 1</span></div><div>Tip: Press 1-5 or click slots to select only one. Shovel (5) removes crops with confirmation.</div></div>
+        </div>
+    </div>
+
+    <div id="storeModal" class="modal hidden">
+        <div class="modal-content pixel-border large store-theme">
+            <div class="modal-header"><h2>🏪 HAPPY HARVEST STORE & DEFENSE SHOP</h2><button class="closeModal pixel-btn tiny">✖</button></div>
+            <div class="store-columns">
+                <div class="store-section">
+                    <h3>🌱 SEEDS</h3><div id="seedShop"></div>
+                    <h3 style="margin-top:16px">🏹 DEFENSE TOWERS - NEW!</h3>
+                    <div id="towerShop"></div>
+                </div>
+                <div class="store-section">
+                    <h3>🔫 SUPPLIES</h3><div id="supplyShop"></div>
+                    <h3 style="margin-top:16px">🧱 WALLS - With HP!</h3><div id="defenseShop"></div>
+                    <h3 style="margin-top:16px">🪓 TOOLS</h3><div id="toolShop"></div>
+                    <button id="repairAllBtn" class="pixel-btn small full" style="margin-top:10px">🔧 REPAIR ALL (Walls+Towers) $15 each</button>
+                </div>
+                <div class="store-section">
+                    <h3>🌽 SELL CROPS</h3><div id="sellShop"></div>
+                    <h3 style="margin-top:16px">🏰 MY DEFENSES - Upgrade/Sell/Repair</h3><div id="myDefenses"></div>
+                    <div class="gate-status pixel-border small"><h4>🚪 STORE GATE: <span id="storeGateStatus">OPEN</span></h4><button id="toggleStoreGate" class="pixel-btn small">TOGGLE GATE</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="upgradeModal" class="modal hidden">
+        <div class="modal-content pixel-border"><div class="modal-header"><h2>⬆️ FARM UPGRADE</h2><button class="closeModal pixel-btn tiny">✖</button></div><div class="upgrade-info"><div class="farm-level-display"><div class="big-level">LVL <span id="currentFarmLevel">1</span> → <span id="nextFarmLevel">2</span></div></div><div class="upgrade-details pixel-border small"><p><strong>Cost:</strong> 💰 <span id="upgradeCost">200</span></p><p><strong>Your Money:</strong> 💰 <span id="upgradeMoney">50</span></p><div class="benefits"><h4>Next Level Unlocks:</h4><ul id="upgradeBenefits"></ul></div><div class="locked-areas"><h4>Locked Areas:</h4><div id="lockedAreasList"></div></div></div><button id="confirmUpgrade" class="pixel-btn primary full large">UPGRADE FARM!</button></div></div>
+    </div>
+
+    <div id="abilityModal" class="modal hidden">
+        <div class="modal-content pixel-border large ability-theme">
+            <h2 class="ability-title">⭐ WAVE COMPLETE! CHOOSE A PIXEL ABILITY CARD ⭐</h2>
+            <p class="ability-subtitle">Vegetable = Safe Bonus, Junk Food = Power with Drawback.</p>
+            <div class="cards-container">
+                <div id="vegCard" class="ability-card veg pixel-border"><div class="card-badge veg-badge">VEGETABLE</div><div class="card-icon" id="vegCardIcon">🥦</div><h3 id="vegCardName">BROCCOLI ARMOR</h3><p id="vegCardDesc">+20% Damage Reduction</p><div class="card-stats" id="vegCardStats"></div><button class="pixel-btn primary select-card" data-type="veg">PICK VEGGIE!</button></div>
+                <div id="junkCard" class="ability-card junk pixel-border"><div class="card-badge junk-badge">JUNK FOOD</div><div class="card-icon" id="junkCardIcon">🍔</div><h3 id="junkCardName">SUGAR RUSH</h3><p id="junkCardDesc">+50% Speed but -15% Damage</p><div class="card-stats" id="junkCardStats"></div><button class="pixel-btn primary select-card junk-btn" data-type="junk">PICK JUNK!</button></div>
+            </div>
+            <div class="random-card-section"><div id="randomCard" class="ability-card random pixel-border"><div class="card-badge random-badge">MYSTERY</div><div class="card-icon">🎲</div><h3>RANDOM HARVEST BOX</h3><p>Get a random pixel card when used! Press [R] to open.</p><button class="pixel-btn secondary select-card" data-type="random">TAKE MYSTERY BOX!</button></div></div>
+        </div>
+    </div>
+
+    <div id="leaderboardModal" class="modal hidden">
+        <div class="modal-content pixel-border large">
+            <div class="modal-header"><h2>🏆 ONLINE LEADERBOARD - All Farmers</h2><button class="closeModal pixel-btn tiny">✖</button></div>
+            <div class="leaderboard-header">
+                <p>Records every registered player's best stats. Auto-updates when progress improves.</p>
+                <p class="dev-credit small">Developed by: MICHAEL DELICA</p>
+            </div>
+            <div class="leaderboard-tabs">
+                <button class="lb-tab active" data-sort="wave">🌊 Highest Wave</button>
+                <button class="lb-tab" data-sort="days">📅 Days Survived</button>
+                <button class="lb-tab" data-sort="money">💰 Money Earned</button>
+            </div>
+            <div id="leaderboardList" class="leaderboard-list"></div>
+            <button id="clearLeaderboard" class="pixel-btn secondary small">CLEAR LOCAL LEADERBOARD</button>
+        </div>
+    </div>
+
+    <div id="gameOverModal" class="modal hidden">
+        <div class="modal-content pixel-border gameover-theme">
+            <h2 id="gameOverTitle">FARM DESTROYED!</h2>
+            <div id="gameOverStats" class="pixel-border small"></div>
+            <div class="gameover-buttons"><button id="restartBtn" class="pixel-btn primary large">PLAY AGAIN</button><button id="toMenuBtn" class="pixel-btn secondary">MAIN MENU</button></div>
+            <p class="dev-credit center small">Developed by: MICHAEL DELICA</p>
+        </div>
+    </div>
+
+    <div id="pauseModal" class="modal hidden">
+        <div class="modal-content pixel-border pause-theme">
+            <h2 class="pause-title">⏸️ PAUSED</h2>
+            <p class="pause-subtitle">Progress auto-saved per account</p>
+            <div class="pause-buttons">
+                <button id="resumeBtn" class="pixel-btn primary large full">▶ RESUME [ESC]</button>
+                <button id="saveGameBtn" class="pixel-btn secondary large full">💾 SAVE GAME NOW</button>
+                <button id="pauseSettingsBtn" class="pixel-btn secondary large full">⚙️ SETTINGS</button>
+                <button id="exitToMenuBtn" class="pixel-btn secondary large full">🏠 EXIT TO MAIN MENU</button>
+            </div>
+            <div class="pause-stats pixel-border tiny"><div>Player: <span id="pauseUser">user</span> | Wave: <span id="pauseWave">1</span> | Day <span id="pauseDay">1</span> | Money: $<span id="pauseMoney">0</span></div></div>
+            <p class="dev-credit small center">Developed by: MICHAEL DELICA</p>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content pixel-border">
+            <div class="modal-header"><h2>⚙️ SETTINGS</h2><button class="closeModal pixel-btn tiny">✖</button></div>
+            <div class="settings-section pixel-border small"><h3>🔊 AUDIO</h3><button id="toggleAudioBtn" class="pixel-btn small">🔊 SOUND: ON</button></div>
+            <div class="settings-section pixel-border small">
+                <h3>🎮 DEVICE PREFERENCE - Cross-Platform</h3>
+                <p>Choose your preferred platform. UI & controls will adapt automatically. You selected this during registration.</p>
+                <div class="device-options">
+                    <label class="device-option"><input type="radio" name="settingsDevice" value="pc"><span class="device-card"><span>💻</span><b>PC</b><small>Keyboard + Mouse</small></span></label>
+                    <label class="device-option"><input type="radio" name="settingsDevice" value="mobile"><span class="device-card"><span>📱</span><b>Mobile</b><small>Touch + Joystick</small></span></label>
+                </div>
+                <p>Current: <strong id="currentDevice">PC</strong> • Optimized for both desktop and mobile screens.</p>
+            </div>
+            <div class="settings-section pixel-border small"><h3>👤 ACCOUNT SECURITY</h3><p>Logged in as: <strong id="settingsUser">user</strong></p><p>Passwords hashed SHA-256 + salt. Saves isolated per account.</p><button id="logoutFromSettings" class="pixel-btn secondary small">🚪 LOGOUT</button></div>
+            <div class="settings-section pixel-border small"><h3>💾 SAVE SYSTEM - Per Account</h3><p>Auto-saves every 10s. File: <code id="saveFileName">save_username</code></p><button id="deleteSaveBtn" class="pixel-btn secondary small">🗑️ DELETE MY SAVE</button></div>
+            <div class="settings-section pixel-border small">
+                <h3>⭐ CREDITS</h3>
+                <p><strong>Developed by: MICHAEL DELICA</strong></p>
+                <p>Davao, Philippines • 2026</p>
+                <p>2D Pixel Farming Survival • Top-Down • Walls HP • Shovel • Device Adaptive</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CREDITS SCREEN - NEW -->
+    <div id="creditsModal" class="modal hidden">
+        <div class="modal-content pixel-border credits-theme">
+            <h2 class="credits-title">⭐ CREDITS</h2>
+            <div class="credits-body pixel-border small">
+                <div class="credit-big">Developed by: MICHAEL DELICA</div>
+                <p>Davao Region, Philippines</p>
+                <p>2D Pixel Farming Survival Game</p>
+                <hr style="margin:12px 0; border:1px dashed #334155;">
+                <p>🎮 Game Design & Programming: Michael Delica</p>
+                <p>🎨 Pixel Art: Consistent 2D Pixel Style - Farmer, Junk Food Enemies, Boss, Crops, Trees, Rocks, Buildings, Walls, Gates, Store, Weapons, Tools, Projectiles</p>
+                <p>🔐 Secure Auth System with SHA-256 Hashing</p>
+                <p>🧱 Movable Walls with HP & Grid Snap</p>
+                <p>🪓 Shovel Tool with Confirmation</p>
+                <p>📱 Cross-Platform: PC & Mobile Adaptive</p>
+                <p>🏆 Online Leaderboard Per Player Stats</p>
+                <p>📅 2026</p>
+            </div>
+            <button class="closeModal pixel-btn primary full">BACK TO MENU</button>
+            <p class="dev-credit center">Thank you for playing! - Michael Delica</p>
+        </div>
+    </div>
+
+    <div id="floatingTexts"></div>
+    <button id="audioToggle" class="audio-btn">🔊</button>
+    <script src="script.js"></script>
+</body>
+</html>
